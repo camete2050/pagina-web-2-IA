@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio de Desarrolladores - Dinámico con Base de Datos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navegación */
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3498db;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Botones */
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-small:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        /* Sección Desarrolladores */
+        .developers {
+            padding: 80px 20px;
+            background-color: white;
+        }
+
+        .developers h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .filters input,
+        .filters select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .developers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .developer-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .developer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            border-color: #3498db;
+        }
+
+        .developer-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .developer-info {
+            padding: 1.5rem;
+        }
+
+        .developer-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .developer-info .title {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .developer-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .skill-tag {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .developer-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .developer-actions button {
+            flex: 1;
+        }
+
+        /* Formulario */
+        .add-developer {
+            padding: 80px 20px;
+            background-color: #f9f9f9;
+        }
+
+        .add-developer h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .dev-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group button {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .message {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .message.success {
+            background-color: #27ae60;
+            color: white;
+            display: block;
+        }
+
+        .message.error {
+            background-color: #e74c3c;
+            color: white;
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 1rem;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        #modalBody {
+            padding: 2rem;
+        }
+
+        .modal-dev-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .loading {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .developers-grid {
+                grid-template-columns: 1fr;
+            }
+            .filters {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">💻 DevDirectory</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#desarrolladores">Desarrolladores</a></li>
+                <li><a href="#agregar">Agregar Dev</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div>
+            <h1>Directorio de Desarrolladores Web</h1>
+            <p>Base de datos dinámica con Node.js, Express y SQLite</p>
+            <p style="font-size: 1rem; opacity: 0.9; margin-top: 1rem;">Para usar esta aplicación, instala las dependencias y ejecuta: <code style="background: rgba(0,0,0,0.2); padding: 5px 10px; border-radius: 3px;">npm install && npm start</code></p>
+        </div>
+    </section>
+
+    <!-- Desarrolladores -->
+    <section id="desarrolladores" class="developers">
+        <div class="container">
+            <h2>Nuestros Desarrolladores</h2>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar...">
+                <select id="filterSkills">
+                    <option value="">Todas las habilidades</option>
+                    <option value="React">React</option>
+                    <option value="Node.js">Node.js</option>
+                    <option value="Python">Python</option>
+                    <option value="MongoDB">MongoDB</option>
+                </select>
+            </div>
+            <div id="developersList" class="developers-grid">
+                <p class="loading">⏳ Esperando servidor... (npm start)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agregar -->
+    <section id="agregar" class="add-developer">
+        <div class="container">
+            <h2>Agregar Nuevo Desarrollador</h2>
+            <form id="devForm" class="dev-form">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" id="name" required placeholder="Nombre completo">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Título:</label>
+                        <input type="text" id="title" required placeholder="Frontend Developer">
+                    </div>
+                    <div class="form-group">
+                        <label>Experiencia:</label>
+                        <input type="text" id="experience" required placeholder="5 años">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="email" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>URL Imagen:</label>
+                        <input type="url" id="image" required placeholder="https://...">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descripción:</label>
+                    <textarea id="description" required rows="3" placeholder="Tu experiencia..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Habilidades:</label>
+                    <textarea id="skills" required rows="2" placeholder="React, Node.js, MongoDB..."></textarea>
+                </div>
+                <button type="submit" class="btn">➕ Agregar</button>
+            </form>
+            <div id="formMessage" class="message"></div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 DevDirectory | Aplicación dinámica con Base de Datos SQLite + Node.js/Express</p>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+
+        // Cargar desarrolladores
+        async function loadDevelopers() {
+            try {
+                const response = await fetch(`${API_URL}/api/developers`);
+                const developers = await response.json();
+                displayDevelopers(developers);
+            } catch (error) {
+                document.getElementById('developersList').innerHTML = 
+                    '<p class="loading" style="color: red;">❌ Error: Asegúrate de ejecutar "npm start" en la carpeta del proyecto</p>';
+            }
+        }
+
+        // Mostrar desarrolladores
+        function displayDevelopers(developers) {
+            const listDiv = document.getElementById('developersList');
+            if (developers.length === 0) {
+                listDiv.innerHTML = '<p class="loading">No hay desarrolladores aún</p>';
+                return;
+            }
+
+            listDiv.innerHTML = developers.map(dev => `
+                <div class="developer-card" onclick="showModal(${dev.id}, '${dev.name}', '${dev.title}', '${dev.image}', '${dev.description}', '${dev.email}', '${dev.skills}', ${dev.id})">
+                    <img src="${dev.image}" alt="${dev.name}" class="developer-image">
+                    <div class="developer-info">
+                        <h3>${dev.name}</h3>
+                        <p class="title">${dev.title}</p>
+                        <p>${dev.description.substring(0, 100)}...</p>
+                        <div>
+                            <strong>Habilidades:</strong>
+                            <div class="skills-tags">
+                                ${dev.skills.split(',').slice(0, 3).map(skill => 
+                                    `<span class="skill-tag">${skill.trim()}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+                        <div class="developer-actions">
+                            <button class="btn-small" onclick="showModal(${dev.id}, '${dev.name}', '${dev.title}', '${dev.image}', '${dev.description}', '${dev.email}', '${dev.skills}', ${dev.id}); event.stopPropagation();">Ver más</button>
+                            <button class="btn-small btn-delete" onclick="deleteDeveloper(${dev.id}); event.stopPropagation();">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal
+        function showModal(id, name, title, image, description, email, skills, devId) {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalBody').innerHTML = `
+                <img src="${image}" alt="${name}" class="modal-dev-image">
+                <div class="modal-dev-info">
+                    <h2>${name}</h2>
+                    <p class="title">${title}</p>
+                    <p><strong>Descripción:</strong> ${description}</p>
+                    <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+                    <p><strong>Habilidades:</strong> ${skills}</p>
+                    <div class="developer-actions">
+                        <button class="btn-small btn-delete" onclick="deleteDeveloper(${devId})">Eliminar</button>
+                    </div>
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        document.querySelector('.close').addEventListener('click', () => {
+            document.getElementById('modal').style.display = 'none';
+        });
+
+        // Agregar desarrollador
+        document.getElementById('devForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newDev = {
+                name: document.getElementById('name').value,
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                image: document.getElementById('image').value,
+                email: document.getElementById('email').value,
+                skills: document.getElementById('skills').value,
+                experience: document.getElementById('experience').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/api/developers`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newDev)
+                });
+                const result = await response.json();
+                showMessage('✅ Desarrollador agregado exitosamente', 'success');
+                document.getElementById('devForm').reset();
+                loadDevelopers();
+            } catch (error) {
+                showMessage('❌ Error: Verifica que el servidor esté corriendo', 'error');
+            }
+        });
+
+        // Eliminar
+        async function deleteDeveloper(id) {
+            if (!confirm('¿Eliminar este desarrollador?')) return;
+            try {
+                await fetch(`${API_URL}/api/developers/${id}`, { method: 'DELETE' });
+                showMessage('✅ Desarrollador eliminado', 'success');
+                loadDevelopers();
+                document.getElementById('modal').style.display = 'none';
+            } catch (error) {
+                showMessage('❌ Error al eliminar', 'error');
+            }
+        }
+
+        // Mensajes
+        function showMessage(msg, type) {
+            const msgDiv = document.getElementById('formMessage');
+            msgDiv.textContent = msg;
+            msgDiv.className = `message ${type}`;
+            setTimeout(() => msgDiv.className = 'message', 3000);
+        }
+
+        // Búsqueda
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.developer-card');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(search) ? 'block' : 'none';
+            });
+        });
+
+        // Filtro
+        document.getElementById('filterSkills').addEventListener('change', (e) => {
+            const filter = e.target.value;
+            const cards = document.querySelectorAll('.developer-card');
+            cards.forEach(card => {
+                const text = card.textContent;
+                card.style.display = !filter || text.includes(filter) ? 'block' : 'none';
+            });
+        });
+
+        // Cargar al inicio
+        loadDevelopers();
+        setInterval(loadDevelopers, 5000);
+    </script>
+</body>
+</html>

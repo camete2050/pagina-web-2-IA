@@ -1,0 +1,317 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      📊 ESTRUCTURA DEL PROYECTO                            │
+│                        PAGINA_WEB#1 - COMPLETO                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+pagina_web#1/
+│
+├── 📄 DOCUMENTACIÓN
+│   ├── README.md                 ← Guía completa del proyecto
+│   ├── INSTRUCCIONES.md          ← Pasos detallados para ejecutar
+│   ├── RESUMEN.txt               ← Resumen visual de todo
+│   └── .gitignore                ← Configuración para Git
+│
+├── 🌐 VERSIÓN ESTÁTICA - Portafolio Web
+│   ├── index.html                ← Página principal (Abre en navegador)
+│   ├── styles.css                ← Estilos CSS
+│   └── script.js                 ← JavaScript interactivo
+│
+├── 🔄 VERSIÓN DINÁMICA - Directorio de Desarrolladores (CON BD)
+│   ├── dinamica.html             ← Frontend (Abre en navegador después de npm start)
+│   ├── server.js                 ← Backend Node.js/Express
+│   ├── package.json              ← Dependencias npm (npm install)
+│   └── developers.db             ← Base de datos SQLite (Auto-creada)
+│
+└── 💡 EJEMPLOS Y REFERENCIAS
+    ├── index_dinamica.html       ← Versión anterior (para referencia)
+    └── API_EJEMPLOS.js           ← Ejemplos de cómo usar la API
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      ⚡ GUÍA RÁPIDA DE EJECUCIÓN                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+OPCIÓN 1: VERSIÓN ESTÁTICA (SIN SERVIDOR)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Haz doble clic en: index.html
+2. Se abrirá en tu navegador
+3. ¡LISTO! No necesita más
+
+Características:
+  • Portafolio personal moderno
+  • Proyectos y habilidades
+  • Animaciones suaves
+  • No necesita instalación
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+OPCIÓN 2: VERSIÓN DINÁMICA (CON SERVIDOR Y BASE DE DATOS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Paso 1: Terminal
+  $ cd C:\Users\camet\Documents\VS.code\pagina_web#1
+  (O: Haz clic derecho en la carpeta → Abrir terminal)
+
+Paso 2: Instala dependencias
+  $ npm install
+
+Paso 3: Inicia servidor
+  $ npm start
+  
+  Deberías ver:
+  ✅ 🚀 Servidor ejecutándose en http://localhost:3000
+  ✅ Conectado a la BD SQLite
+  ✅ Datos de ejemplo insertados
+
+Paso 4: Abre navegador
+  $ Arrastra dinamica.html al navegador
+  (O: file:///C:/Users/camet/Documents/VS.code/pagina_web#1/dinamica.html)
+
+Paso 5: ¡Disfruta!
+  ✓ Ve lista de 5 desarrolladores
+  ✓ Busca por nombre
+  ✓ Filtra por habilidades
+  ✓ Agrega nuevos desarrolladores
+  ✓ Elimina desarrolladores
+
+Para detener el servidor: Presiona Ctrl+C en la terminal
+
+Características:
+  • Backend con Node.js/Express
+  • Base de datos SQLite
+  • API RESTful
+  • CRUD completo
+  • Búsqueda en tiempo real
+  • Filtrado avanzado
+  • Interfaz moderna
+  • Avatares dinámicos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   📋 CHECKLIST - ANTES DE EJECUTAR                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Para VERSIÓN ESTÁTICA:
+  ☐ Tienes navegador instalado (Chrome, Firefox, etc.)
+  ☐ Encuentras el archivo index.html
+
+Para VERSIÓN DINÁMICA:
+  ☐ Node.js instalado (descargable en nodejs.org)
+  ☐ npm disponible (viene con Node.js)
+  ☐ Terminal o CMD funcional
+  ☐ Puerto 3000 disponible
+  ☐ Archivos: dinamica.html, server.js, package.json
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     🎯 FLUJO DE FUNCIONAMIENTO                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+VERSIÓN DINÁMICA:
+
+  USUARIO ABRE NAVEGADOR
+         ↓
+  Carga dinamica.html (Frontend)
+         ↓
+  Se ejecuta JavaScript
+         ↓
+  JavaScript hace fetch() a http://localhost:3000/api/developers
+         ↓
+  Node.js/Express recibe petición en server.js
+         ↓
+  Express consulta la BD SQLite (developers.db)
+         ↓
+  Retorna JSON con desarrolladores
+         ↓
+  Frontend recibe JSON
+         ↓
+  Muestra datos en pantalla
+         ↓
+  USUARIO VE LISTA DE DESARROLLADORES
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   📊 BASE DE DATOS - ESTRUCTURA                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Archivo: developers.db (SQLite)
+
+Tabla: developers
+┌────┬──────────────────┬──────────────────┬─────────────────────────────────┐
+│ ID │ name             │ title            │ description                     │
+├────┼──────────────────┼──────────────────┼─────────────────────────────────┤
+│ 1  │ Juan García      │ Frontend Dev     │ Especialista en React...        │
+│ 2  │ María López      │ Backend Dev      │ Experta en Node.js...           │
+│ 3  │ Carlos Martínez  │ Full Stack Dev   │ Desarrollador completo...       │
+│ 4  │ Ana Rodríguez    │ UI/UX Designer   │ Diseñadora con enfoque UX...    │
+│ 5  │ Pedro Silva      │ DevOps Engineer  │ Especialista en infra...        │
+└────┴──────────────────┴──────────────────┴─────────────────────────────────┘
+
+Cada registro contiene además:
+  • image: URL de avatar
+  • email: Correo electrónico
+  • skills: Habilidades (React, Node.js, Python, MongoDB, AWS, Docker...)
+  • experience: Años de experiencia
+  • created_at: Fecha de creación
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      🔗 API ENDPOINTS DISPONIBLES                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Base URL: http://localhost:3000
+
+GET    /api/developers              → Obtener todos los desarrolladores
+GET    /api/developers/1            → Obtener desarrollador con ID 1
+POST   /api/developers              → Crear nuevo desarrollador
+PUT    /api/developers/1            → Actualizar desarrollador con ID 1
+DELETE /api/developers/1            → Eliminar desarrollador con ID 1
+
+Ejemplos con cURL:
+
+  # Obtener todos
+  curl http://localhost:3000/api/developers
+
+  # Crear nuevo
+  curl -X POST http://localhost:3000/api/developers \
+       -H "Content-Type: application/json" \
+       -d '{"name":"Test","title":"Dev","email":"test@example.com",...}'
+
+  # Actualizar
+  curl -X PUT http://localhost:3000/api/developers/1 \
+       -H "Content-Type: application/json" \
+       -d '{"name":"Updated",...}'
+
+  # Eliminar
+  curl -X DELETE http://localhost:3000/api/developers/1
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     🛠️ TECNOLOGÍAS UTILIZADAS                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+VERSIÓN ESTÁTICA:
+  ✓ HTML5               - Estructura
+  ✓ CSS3                - Estilos y animaciones
+  ✓ JavaScript Vanilla  - Interactividad
+
+VERSIÓN DINÁMICA:
+  ✓ Frontend
+    • HTML5
+    • CSS3
+    • JavaScript Vanilla
+    • Fetch API (comunicación)
+    
+  ✓ Backend
+    • Node.js            - Entorno de ejecución
+    • Express.js         - Framework web
+    • SQLite3            - Base de datos
+    • CORS               - Comunicación entre dominios
+    • Body-Parser        - Parsing de datos
+    
+  ✓ Base de Datos
+    • SQLite3            - Base de datos relacional
+    • developers.db      - Archivo de base de datos
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    ⚠️ SOLUCIÓN DE PROBLEMAS                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+❌ "npm: comando no encontrado"
+   → Node.js no está instalado
+   → Descarga: https://nodejs.org/
+   → Reinicia la terminal
+
+❌ "Cannot find module 'express'"
+   → Las dependencias no están instaladas
+   → Ejecuta: npm install
+
+❌ "EADDRINUSE :::3000"
+   → Puerto 3000 en uso
+   → Opción 1: Cierra la otra aplicación
+   → Opción 2: Cambiar puerto en server.js (línea 6)
+
+❌ "CORS error in console"
+   → Generalmente significa que el servidor no está ejecutándose
+   → Abre otra terminal y ejecuta: npm start
+
+❌ "No developers found"
+   → El servidor no está respondiendo
+   → Verifica que npm start está corriendo
+   → Verifica que el puerto es 3000
+
+❌ "¿Cómo ver la base de datos?"
+   → Opción 1: SQLite Browser (programa externo)
+   → Opción 2: VS Code extensión "SQLite"
+   → Opción 3: Command line: sqlite3 developers.db
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      📝 PRÓXIMAS MEJORAS POSIBLES                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Nivel Básico:
+  • Cambiar colores y temas
+  • Agregar más desarrolladores
+  • Modificar campos de la forma
+
+Nivel Intermedio:
+  • Agregar autenticación (login/logout)
+  • Validación en servidor
+  • Sistema de ratings/reviews
+  • Exportar datos a Excel/PDF
+
+Nivel Avanzado:
+  • Cambiar BD a MongoDB
+  • Implementar JWT
+  • Agregar tests
+  • Deploy en Heroku/Vercel/AWS
+  • Integración con GitHub API
+  • Chat en tiempo real
+  • PWA (Progressive Web App)
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    ✨ ARCHIVOS LISTOS PARA GITHUB                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+✅ TODO incluido:
+   • Código bien estructurado
+   • Documentación completa
+   • Ejemplos de API
+   • .gitignore configurado
+   • README profesional
+
+⚠️ NO se suben a GitHub:
+   • node_modules/ (se instala con npm install)
+   • developers.db (se crea automáticamente)
+   • .vscode/ (configuración local)
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      🎉 ¡LISTO PARA USAR!                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Tienes una aplicación web profesional con:
+
+✓ Versión estática      - Portafolio moderno
+✓ Versión dinámica      - Sistema de BD completo
+✓ API RESTful           - 5 operaciones CRUD
+✓ Base de datos         - SQLite con datos pre-cargados
+✓ Frontend moderno      - HTML/CSS/JS responsivo
+✓ Backend funcional     - Node.js/Express
+✓ Documentación         - Guías y ejemplos
+✓ Listo para GitHub     - .gitignore configurado
+
+Comando para ejecutar:
+  1. npm install
+  2. npm start
+  3. Abre dinamica.html en navegador
+  4. ¡DISFRUTA! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════

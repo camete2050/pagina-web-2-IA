@@ -1,0 +1,162 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           🚀 INICIO RÁPIDO 🚀                            ║
+║                      Cómo ejecutar el proyecto                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+OPCIONES:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPCIÓN 1: VERSIÓN ESTÁTICA (MÁS FÁCIL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Haz doble clic en: index.html
+
+2. Se abrirá en tu navegador 🎉
+
+3. ¡LISTO! No necesita más
+
+⏱️ Tiempo total: 2 segundos
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPCIÓN 2: VERSIÓN DINÁMICA CON BASE DE DATOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASO 1️⃣ : Abre Terminal/CMD
+────────────────────────────────
+Windows 10/11:
+  • Haz clic derecho en la carpeta pagina_web#1
+  • Selecciona: "Abrir terminal aquí" o "Abrir en terminal"
+  
+Si no aparece esa opción:
+  • Presiona: Windows + R
+  • Escribe: cmd
+  • Presiona Enter
+  • Navega: cd C:\Users\camet\Documents\VS.code\pagina_web#1
+
+
+PASO 2️⃣ : Instala Node.js (si no lo tienes)
+────────────────────────────────
+Descarga desde: https://nodejs.org/
+
+Verifica que está instalado:
+  node --version
+  npm --version
+
+
+PASO 3️⃣ : Instala dependencias
+────────────────────────────────
+En la terminal, escribe:
+
+  npm install
+
+Espera a que termine... (puede tardar 1-2 minutos)
+
+Deberías ver muchas líneas terminando con:
+  added XXX packages in XXs
+
+
+PASO 4️⃣ : Inicia el servidor
+────────────────────────────────
+En la terminal, escribe:
+
+  npm start
+
+Deberías ver:
+  ✅ 🚀 Servidor ejecutándose en http://localhost:3000
+  ✅ Conectado a la BD SQLite
+  ✅ Datos de ejemplo insertados
+
+
+PASO 5️⃣ : Abre la aplicación en navegador
+────────────────────────────────
+Opción A - Arrastra el archivo:
+  • Arrastra dinamica.html al navegador
+
+Opción B - Copia la ruta:
+  • Abre navegador
+  • Copia en la barra de direcciones:
+  file:///C:/Users/camet/Documents/VS.code/pagina_web#1/dinamica.html
+  • Presiona Enter
+
+
+PASO 6️⃣ : ¡DISFRUTA! 🎉
+────────────────────────────────
+
+Verás:
+  ✓ Lista de 5 desarrolladores con foto
+  ✓ Descripción de cada uno
+  ✓ Habilidades listadas
+
+Puedes:
+  ✓ Buscar desarrollador por nombre
+  ✓ Filtrar por habilidades (React, Node.js, etc.)
+  ✓ Hacer clic en una tarjeta para ver detalles completos
+  ✓ Agregar nuevo desarrollador en el formulario
+  ✓ Eliminar desarrollador
+
+
+PARA DETENER EL SERVIDOR:
+─────────────────────────
+En la terminal presiona:  Ctrl + C
+
+
+PARA VOLVER A USAR:
+──────────────────
+Próxima vez:
+  1. Abre terminal en pagina_web#1
+  2. Ejecuta: npm start
+  3. Abre dinamica.html en navegador
+  
+(No necesitas hacer npm install de nuevo)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ ERRORES COMUNES
+
+Error: "npm: command not found"
+Solución: Node.js no está instalado. Descárgalo en https://nodejs.org/
+
+Error: "npm ERR!"
+Solución: Ejecuta: npm install
+
+Error: "EADDRINUSE :::3000"
+Solución: El puerto 3000 está en uso
+  • Opción 1: Cierra la otra app
+  • Opción 2: Cambia el puerto en server.js
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTACIÓN COMPLETA
+
+Lee estos archivos para más información:
+
+  • README.md          → Guía completa
+  • INSTRUCCIONES.md   → Pasos detallados
+  • ESTRUCTURA.txt     → Estructura del proyecto
+  • RESUMEN.txt        → Resumen visual
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 RESUMEN
+
+3 minutos para tener:
+  ✓ Frontend moderno
+  ✓ Backend funcional
+  ✓ Base de datos
+  ✓ API RESTful
+  ✓ CRUD completo
+
+Comandos totales:
+  npm install
+  npm start
+  Abre dinamica.html
+
+¡Eso es todo! 🚀
+
+╚════════════════════════════════════════════════════════════════════════════╝

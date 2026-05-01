@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desarrolladores Web - Directorio Dinámico</title>
+    <link rel="stylesheet" href="public/styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">💻 DevDirectory</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#desarrolladores">Desarrolladores</a></li>
+                <li><a href="#agregar">Agregar Dev</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Directorio de Desarrolladores Web</h1>
+            <p>Conecta con los mejores profesionales del desarrollo web</p>
+            <p class="subtitle">Base de datos dinámica con Node.js, Express y SQLite</p>
+        </div>
+    </section>
+
+    <!-- Sección Desarrolladores -->
+    <section id="desarrolladores" class="developers">
+        <div class="container">
+            <h2>Nuestros Desarrolladores</h2>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre o habilidad...">
+                <select id="filterSkills">
+                    <option value="">Todas las habilidades</option>
+                    <option value="React">React</option>
+                    <option value="Node.js">Node.js</option>
+                    <option value="Python">Python</option>
+                    <option value="MongoDB">MongoDB</option>
+                    <option value="AWS">AWS</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Docker">Docker</option>
+                </select>
+            </div>
+            <div id="developersList" class="developers-grid">
+                <p class="loading">⏳ Cargando desarrolladores...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Agregar Desarrollador -->
+    <section id="agregar" class="add-developer">
+        <div class="container">
+            <h2>Agregar Nuevo Desarrollador</h2>
+            <form id="devForm" class="dev-form">
+                <div class="form-group">
+                    <label for="name">Nombre Completo:</label>
+                    <input type="text" id="name" required placeholder="Ej: Juan García García">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Título/Cargo:</label>
+                        <input type="text" id="title" required placeholder="Ej: Frontend Developer">
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Experiencia:</label>
+                        <input type="text" id="experience" required placeholder="Ej: 5 años">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="image">URL de Imagen:</label>
+                        <input type="url" id="image" required placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descripción:</label>
+                    <textarea id="description" required rows="3" placeholder="Describe tu experiencia y especialidad..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Habilidades (separadas por coma):</label>
+                    <textarea id="skills" required rows="2" placeholder="React, Node.js, MongoDB, AWS..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">➕ Agregar Desarrollador</button>
+            </form>
+            <div id="formMessage" class="message"></div>
+        </div>
+    </section>
+
+    <!-- Modal para ver detalles -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 DevDirectory | Directorio dinámico con Base de Datos SQLite + Node.js</p>
+    </footer>
+
+    <script src="public/script.js"></script>
+</body>
+</html>
